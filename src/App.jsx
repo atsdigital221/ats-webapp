@@ -5994,7 +5994,7 @@ function Dakar2026Page({ go, favorites, toggleFavorite, setBooking }) {
   const groupPicks = pick(["city", "monument", "boat", "accro", "galleries", "somone"]);
   const mustdoPicks = pick(["goree", "lacrose", "somone"]);
   const events = [
-    { name: "Youth Olympic Games", date: "31 Oct – 13 Nov", url: "https://tickets.dakar2026.org/en", cta: "tickets" },
+    { name: "Youth Olympic Games", date: "31 Oct – 13 Nov", url: "", cta: "" },
     { name: "Dakar Night Market", date: "31 Oct – 13 Nov", url: "https://cowafweek.com/dakar-night-market/", cta: "info" },
     { name: "House of Afree-ka", date: "09 Nov – 19 Dec", url: "https://www.instagram.com/houseofafree_ka", cta: "info" },
     { name: "Dak'art Biennale — (Anti)Fragility", date: "19 Nov – 19 Dec", url: "https://biennaledakar.org/", cta: "info" },
