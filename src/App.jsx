@@ -1507,7 +1507,7 @@ function Nav({ go, page, user, setSignin, bookings, cart = [], currency, setCurr
         <div className="joj-navbar" onClick={() => nav("dakar2026")} role="button" tabIndex={0} style={{ display: "none", alignItems: "center", justifyContent: "center", gap: 8, background: `linear-gradient(90deg, ${T.green}, #00A84F)`, color: "#fff", padding: "7px 14px", fontSize: 12.5, cursor: "pointer", whiteSpace: "nowrap" }}>
           <span style={{ background: T.gold, color: T.ink, fontWeight: 800, fontSize: 10, letterSpacing: ".05em", textTransform: "uppercase", borderRadius: 999, padding: "2px 7px", flexShrink: 0 }}>Dakar 2026</span>
           <span style={{ fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis" }}>YOG · 31 Oct–13 Nov</span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 3, fontWeight: 800, flexShrink: 0 }}>Discover <ArrowRight size={13} /></span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 3, fontWeight: 800, flexShrink: 0 }}>Tap for more info <ArrowRight size={13} /></span>
         </div>
       )}
       <div style={{ padding: "10px 20px" }}>
@@ -2750,8 +2750,8 @@ function Home({ go, notify, setBooking, filters, setFilters, setChat, addBooking
 
       <button onClick={() => go("dakar2026")} className="joj-mid" style={{ width: "100%", border: "none", cursor: "pointer", fontFamily: "inherit", background: `linear-gradient(90deg, ${T.green}, #00A84F)`, color: "#fff", padding: "11px 20px", display: "flex", alignItems: "center", justifyContent: "center", gap: 12, flexWrap: "wrap", fontSize: 14.5 }}>
         <span style={{ background: T.gold, color: T.ink, fontWeight: 800, fontSize: 11.5, letterSpacing: ".06em", textTransform: "uppercase", borderRadius: 999, padding: "3px 10px" }}>Dakar 2026</span>
-        <span style={{ fontWeight: 600 }}>Youth Olympic Games · 31 Oct – 13 Nov — plan your trip to Senegal</span>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontWeight: 800 }}>Discover <ArrowRight size={16} /></span>
+        <span style={{ fontWeight: 600 }}>Festive season, explore Senegal through our lenses</span>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontWeight: 800 }}>Tap for more info <ArrowRight size={16} /></span>
       </button>
 
       {/* PORTALS — right after the hero */}
@@ -3663,7 +3663,7 @@ const WEB3FORMS_KEY_LOGISTICS = import.meta.env.VITE_WEB3FORMS_KEY_LOGISTICS || 
 
 // Fire-and-forget Web3Forms submit (agency notification). Skips placeholder keys.
 // Copie systematique des notifications de reservation a ces boites ATS.
-const AGENCY_CC = ["logistics@africatourismsolutions.com", "travel2@africatourismsolutions.com", "k.mboup@africatourismsolutions.com", "chaker@africatourismsolutions.com"];
+const AGENCY_CC = ["logistics@africatourismsolutions.com", "travel2@africatourismsolutions.com", "k.mboup@africatourismsolutions.com", "chaker@africatourismsolutions.com", "adiouf@africatourismsolutions.com"];
 async function sendAgencyEmail(payload) {
   if (!payload.access_key || String(payload.access_key).startsWith("REPLACE_WITH_")) return;
   try {
@@ -5996,12 +5996,11 @@ function Dakar2026Page({ go, favorites, toggleFavorite, setBooking }) {
   const events = [
     { name: "Youth Olympic Games", date: "31 Oct – 13 Nov", url: "https://tickets.dakar2026.org/en", cta: "tickets" },
     { name: "Dakar Night Market", date: "31 Oct – 13 Nov", url: "https://cowafweek.com/dakar-night-market/", cta: "info" },
-    { name: "House of Afree-ka", date: "09 Nov – 19 Dec", url: "", cta: "" },
+    { name: "House of Afree-ka", date: "09 Nov – 19 Dec", url: "https://www.instagram.com/houseofafree_ka", cta: "info" },
     { name: "Dak'art Biennale — (Anti)Fragility", date: "19 Nov – 19 Dec", url: "https://biennaledakar.org/", cta: "info" },
-    { name: "Parcours", date: "23 Nov – 13 Dec", url: "https://partcours.art/", cta: "info" },
+    { name: "Partcours", date: "23 Nov – 13 Dec", url: "https://partcours.art/", cta: "info" },
     { name: "Adiola Festival · Ziguinchor", date: "18 – 20 Dec", url: "https://adiolafestival.com/", cta: "info" },
   ];
-  const TICKETS = "https://www.olympics.com/en/olympic-games/dakar-2026";
   const WA = "https://wa.me/221774807878";
   return (<>
     <header style={{ position: "relative", background: `linear-gradient(90deg, rgba(6,30,18,.82) 0%, rgba(6,30,18,.55) 48%, rgba(6,30,18,.18) 100%), url("${heroUrl}") center/cover no-repeat, linear-gradient(160deg, #006B33, ${T.green})`, color: "#fff" }}>
@@ -6025,7 +6024,7 @@ function Dakar2026Page({ go, favorites, toggleFavorite, setBooking }) {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px,1fr))", gap: 20 }}>
         {[
           ["Sport", "Dakar 2026 Youth Olympic Games", "From 31 October to 13 November 2026, the Youth Olympic Games (YOG), will be happening for the first time in Africa. This is the Olympic event of the year: for the first time in history, Africa is hosting the Youth Olympic Games, which will take place in Senegal. With a population of 18 million, this major event serves as an international showcase for the \"land of Teranga\": a nation deeply passionate about sport."],
-          ["Art", "Biennale & Parcours", "Between November and December 2026, two major events will also be held around art: the contemporary biennale of African art and the Parcours. The biennial highlights African Contemporary Art under the theme (Anti)Fragility: Arts of Repair and Counter-Shock Strategies for its 16th edition and Parcours, will offer an annual series dedicated to independent art spaces and cultural hubs around contemporary art."],
+          ["Art", "Biennale & Partcours", "Between November and December 2026, two major events will also be held around art: the contemporary biennale of African art and the Partcours. The biennial highlights African Contemporary Art under the theme (Anti)Fragility: Arts of Repair and Counter-Shock Strategies for its 16th edition and Partcours, will offer an annual series dedicated to independent art spaces and cultural hubs around contemporary art."],
         ].map(([tag, title, body]) => (
           <div key={title} style={{ background: "#fff", border: "1px solid #F8F8F8", borderRadius: 16, padding: "24px 24px", boxShadow: "0 10px 30px rgba(11,46,27,.08)" }}>
             <span style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: ".1em", textTransform: "uppercase", color: T.green }}>{tag}</span>
@@ -7500,7 +7499,9 @@ function usePhotoMap(folder) {
       for (const f of data) {
         if (!f.name || f.name.startsWith(".")) continue;
         const base = f.name.replace(/\.[^.]+$/, "");
-        m[base] = supabase.storage.from(PHOTO_BUCKET).getPublicUrl(`${folder}/${f.name}`).data.publicUrl;
+        const pub = supabase.storage.from(PHOTO_BUCKET).getPublicUrl(`${folder}/${f.name}`).data.publicUrl;
+        const ver = String(f.updated_at || f.created_at || "").replace(/[^0-9]/g, "");
+        m[base] = ver ? `${pub}?v=${ver}` : pub;
       }
       setMap(m);
     });
