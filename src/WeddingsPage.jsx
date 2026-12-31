@@ -27,7 +27,7 @@ const WED_HTML = `
         <p class="a-hero-sub">A special place for a joyful celebration. Imagine celebrating your love in Africa — by the ocean, surrounded by nature, or in a setting that reflects your story.</p>
         <div class="a-cta">
           <a class="btn-gold" href="#a-plan">Start planning</a>
-          <a class="btn-ghost-a" href="#a-plan">Contact us</a>
+          <a class="btn-ghost-a" href="mailto:sales@africatourismsolutions.com?cc=infos@africatourismsolutions.com&amp;subject=Wedding%20enquiry%20-%20Destination%20Weddings">Contact us</a>
         </div>
       </div>
       <div class="a-hero-img" style="background-image:url(https://vnhupxlvexlkgxhntdrs.supabase.co/storage/v1/object/public/tour-photos/site/weddings/heroV.jpg)"></div>
