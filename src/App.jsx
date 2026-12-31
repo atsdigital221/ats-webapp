@@ -7882,13 +7882,13 @@ const transferFromPrice = (i) => Math.min(...TRANSFER_ROUTES.map((r) => r.prices
 const TP_GRID_MOBILE = `@media(max-width:760px){.tp-grid{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:min(240px,74vw);overflow-x:auto;padding-bottom:10px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}.tp-grid>button{scroll-snap-align:start}}`;
 const tpCardBase = { background: "#fff", border: `1px solid ${T.line}`, borderRadius: 16, overflow: "hidden", display: "flex", flexDirection: "column", textAlign: "left", cursor: "pointer", padding: 0, fontFamily: "inherit" };
 
-function TransferVehicleGrid({ go }) {
+function TransferVehicleGrid({ go, exclude }) {
   const vmap = useVehiclePhotoMap();
   return (
     <>
       <style>{TP_GRID_MOBILE}</style>
       <div className="tp-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: 16 }}>
-        {VEHICLES.map((v, i) => (
+        {VEHICLES.map((v, i) => v.slug === exclude ? null : (
           <button key={v.slug} className="card-hover" style={tpCardBase} onClick={() => go("vehicle", { mode: "transfer", id: v.slug })}>
             <div style={{ height: 130, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", borderBottom: `1px solid ${T.line}` }}>
               {vmap[v.slug] ? <img src={vmap[v.slug]} alt={v.name} style={{ width: "100%", height: "100%", objectFit: "contain" }} /> : <Car size={44} color={T.green} strokeWidth={1.4} />}
@@ -8058,7 +8058,7 @@ function VehicleDetailPage({ mode, id, go, user }) {
                           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                             <button onClick={() => setPax((x) => Math.max(1, x - 1))} disabled={pax <= 1} aria-label="Less" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20, opacity: pax <= 1 ? 0.4 : 1 }}>−</button>
                             <span style={{ fontWeight: 600, minWidth: 20, textAlign: "center", fontSize: 15 }}>{pax}</span>
-                            <button onClick={() => setPax((x) => Math.min(50, x + 1))} aria-label="More" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20 }}>+</button>
+                            <button onClick={() => setPax((x) => Math.min(veh.cap, x + 1))} aria-label="More" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20 }}>+</button>
                           </div>
                         </div>
                       </div>
@@ -8072,7 +8072,7 @@ function VehicleDetailPage({ mode, id, go, user }) {
                           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                             <button onClick={() => setPax((x) => Math.max(1, x - 1))} disabled={pax <= 1} aria-label="Less" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20, opacity: pax <= 1 ? 0.4 : 1 }}>−</button>
                             <span style={{ fontWeight: 600, minWidth: 20, textAlign: "center", fontSize: 15 }}>{pax}</span>
-                            <button onClick={() => setPax((x) => Math.min(50, x + 1))} aria-label="More" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20 }}>+</button>
+                            <button onClick={() => setPax((x) => Math.min(veh.cap, x + 1))} aria-label="More" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20 }}>+</button>
                           </div>
                         </div>
                         <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 16 }}><button onClick={(e) => { e.stopPropagation(); setPaxOpen(false); }} style={{ background: T.green, color: "#fff", border: "none", borderRadius: 999, padding: "11px 28px", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}>Done</button></div>
@@ -8089,6 +8089,10 @@ function VehicleDetailPage({ mode, id, go, user }) {
             {!capOk && <div style={{ fontSize: 12.5, color: T.laterite, marginTop: 8 }}>This vehicle seats up to {veh.cap} — pick a larger category or reduce passengers.</div>}
             {capOk && !tDate && <div style={{ fontSize: 12.5, color: "rgba(0,0,0,.7)", marginTop: 8 }}>Choose a date to book.</div>}
           </div>
+        </div>
+        <div style={{ marginTop: 40 }}>
+          <div className="disp" style={{ fontWeight: 800, fontSize: 20, color: T.ink, margin: "0 0 14px" }}>Other vehicles</div>
+          <TransferVehicleGrid go={go} exclude={veh.slug} />
         </div>
         <style>{`@media(max-width:820px){.veh-cols{grid-template-columns:minmax(0,1fr) !important}}`}</style>
       </Wrap>
