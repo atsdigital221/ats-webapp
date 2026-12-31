@@ -4,6 +4,7 @@ import { geoOrthographic, geoPath, geoGraticule10, geoDistance } from "d3-geo";
 import { feature } from "topojson-client";
 import landTopo from "world-atlas/land-110m.json";
 import { supabase } from "./lib/supabase";
+import WeddingsPage from "./WeddingsPage.jsx";
 
 const LAND = feature(landTopo, landTopo.objects.land);
 import {
@@ -711,6 +712,7 @@ function pageToUrl(page, filters) {
     case "contact": path = "/contact"; break;
     case "dakar2026": path = "/thingstodoindakar"; break;
     case "terms": path = "/terms"; break;
+    case "weddings": path = "/destination-weddings"; break;
     case "account": path = "/account"; break;
     case "cart": path = "/cart"; break;
     default: path = "/";
@@ -747,6 +749,7 @@ function urlToPage(pathname, search) {
     case "contact": return { name: "contact" };
     case "thingstodoindakar": return { name: "dakar2026" };
     case "terms": return { name: "terms" };
+    case "destination-weddings": return { name: "weddings" };
     case "account": return { name: "account" };
     case "cart": return { name: "cart" };
     default: return { name: "home" };
@@ -779,6 +782,7 @@ function seoForPage(page) {
     case "vehicle": { const list = p.mode === "rental" ? CARS : VEHICLES; const v = list.find((x) => x.slug === p.id); const kind = p.mode === "rental" ? "Car Hire" : "Private Transfer"; return v ? { title: v.name + " \u2014 " + kind + SX, description: v.name + " for " + kind.toLowerCase() + " in Senegal with Africa Tourism Solutions." } : { title: kind + SX }; }
     case "flights": case "flightQuote": return { title: "Flights to Senegal & Beyond" + SX, description: "Flight booking and ticketing for Senegal and international destinations with Africa Tourism Solutions." };
     case "events": case "micework": return { title: "Events & MICE in Senegal" + SX, description: "Conferences, incentives, meetings and events in Senegal \u2014 full event management by Africa Tourism Solutions." };
+    case "weddings": return { title: "Destination Weddings in Senegal" + SX, description: "Plan your destination wedding in Senegal with Africa Tourism Solutions \u2014 venues, d\u00e9cor, vendors, travel, accommodation and photography, handled end to end." };
     case "corporate": return { title: "Corporate Travel Management" + SX, description: "Business travel management for companies operating in and travelling to Senegal." };
     case "agents": return { title: "Agents & B2B \u2014 DMC Senegal" + SX, description: "Partner with Africa Tourism Solutions: B2B rates and full DMC services across Senegal." };
     case "blog": return { title: "Blog \u2014 Senegal Travel Stories" + SX, description: "Travel stories, destinations and culture of Senegal by Africa Tourism Solutions: Gor\u00e9e, Sine Saloum, Cap Skirring, the Lompoul desert and more." };
@@ -1364,6 +1368,7 @@ export default function ATSPlatformPreview() {
           {page.name === "manage" && <ManageBookingPage token={page.token} {...ctx} />}
           {page.name === "contact" && <ContactPage {...ctx} />}
           {page.name === "dakar2026" && <Dakar2026Page {...ctx} />}
+          {page.name === "weddings" && <WeddingsPage {...ctx} />}
           {page.name === "terms" && <TermsPage />}
         </>
       )}
@@ -4362,7 +4367,7 @@ function FlightQuotePage({ notify, user, go, initial, initialLegs }) {
 const MICE_LINES = [
   { key: "conferences", icon: Mic, name: "Conferences & summits", blurb: "Venues, AV production, delegate logistics, transport fleets and side excursions — from board meetings to national summits." },
   { key: "teambuilding", icon: Dumbbell, name: "Team building & Incentive", blurb: "Signature team-building formats and reward trips your teams will remember — from Lac Rose to desert nights." },
-  { key: "weddings", icon: Gift, name: "Destination weddings", href: "/destination-weddings", blurb: "Beach, desert or delta — full planning and guest logistics for your celebration in Senegal." },
+  { key: "weddings", icon: Gift, name: "Destination weddings", page: "weddings", blurb: "Beach, desert or delta — full planning and guest logistics for your celebration in Senegal." },
 ];
 
 // The service lines — displayed as the "Services that set us apart" grid.
@@ -4595,8 +4600,8 @@ function EventsPage({ notify, go, user, saveRecord }) {
             </div>
             <h3 className="disp" style={{ fontWeight: 700, fontSize: 18, margin: "12px 0 7px" }}>{s.name}</h3>
             <p style={{ fontSize: 13.5, lineHeight: 1.55, color: "rgba(0,0,0,.8)", margin: "0 0 18px", flex: 1 }}>{s.blurb}</p>
-            {s.href ? (
-              <a href={s.href} style={{ background: T.green, color: "#fff", border: `1.5px solid ${T.green}`, borderRadius: 999, padding: "10px 18px", fontWeight: 700, fontSize: 14, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 8, alignSelf: "flex-start", textDecoration: "none" }}>Discover <ArrowRight size={16} /></a>
+            {s.page ? (
+              <button onClick={() => go(s.page)} style={{ background: T.green, color: "#fff", border: `1.5px solid ${T.green}`, borderRadius: 999, padding: "10px 18px", fontWeight: 700, fontSize: 14, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 8, alignSelf: "flex-start" }}>Discover <ArrowRight size={16} /></button>
             ) : (
               <button onClick={() => go("micework", { service: s.key })} style={{ background: "#fff", color: T.green, border: `1.5px solid ${T.green}`, borderRadius: 999, padding: "10px 18px", fontWeight: 700, fontSize: 14, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 8, alignSelf: "flex-start" }}>See our work <ArrowRight size={16} /></button>
             )}
@@ -4715,7 +4720,7 @@ function MiceWorkPage({ go }) {
               </li>
             ))}
           </ul>
-          <a href="/destination-weddings" style={{ marginTop: 14, background: T.green, color: "#fff", border: `1.5px solid ${T.green}`, borderRadius: 999, padding: "10px 18px", fontWeight: 700, fontSize: 14, display: "inline-flex", alignItems: "center", gap: 8, alignSelf: "flex-start", textDecoration: "none" }}>Discover <ArrowRight size={16} /></a>
+          <button onClick={() => go("weddings")} style={{ marginTop: 14, background: T.green, color: "#fff", border: `1.5px solid ${T.green}`, borderRadius: 999, padding: "10px 18px", fontWeight: 700, fontSize: 14, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 8, alignSelf: "flex-start" }}>Discover <ArrowRight size={16} /></button>
         </div>
         {MICE_REALISATIONS.map((r) => (
           <div key={r.title} className="card-hover" style={{ background: "#fff", border: `1px solid ${T.line}`, borderRadius: 16, padding: 18, display: "flex", flexDirection: "column" }}>
