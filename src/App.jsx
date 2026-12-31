@@ -4362,7 +4362,7 @@ function FlightQuotePage({ notify, user, go, initial, initialLegs }) {
 const MICE_LINES = [
   { key: "conferences", icon: Mic, name: "Conferences & summits", blurb: "Venues, AV production, delegate logistics, transport fleets and side excursions — from board meetings to national summits." },
   { key: "teambuilding", icon: Dumbbell, name: "Team building & Incentive", blurb: "Signature team-building formats and reward trips your teams will remember — from Lac Rose to desert nights." },
-  { key: "weddings", icon: Gift, name: "Destination weddings", soon: true, blurb: "Beach, desert or delta — full planning and guest logistics for your celebration in Senegal." },
+  { key: "weddings", icon: Gift, name: "Destination weddings", href: "/destination-weddings.html", blurb: "Beach, desert or delta — full planning and guest logistics for your celebration in Senegal." },
 ];
 
 // The service lines — displayed as the "Services that set us apart" grid.
@@ -4595,7 +4595,11 @@ function EventsPage({ notify, go, user, saveRecord }) {
             </div>
             <h3 className="disp" style={{ fontWeight: 700, fontSize: 18, margin: "12px 0 7px" }}>{s.name}</h3>
             <p style={{ fontSize: 13.5, lineHeight: 1.55, color: "rgba(0,0,0,.8)", margin: "0 0 18px", flex: 1 }}>{s.blurb}</p>
-            <button onClick={() => go("micework", { service: s.key })} style={{ background: "#fff", color: T.green, border: `1.5px solid ${T.green}`, borderRadius: 999, padding: "10px 18px", fontWeight: 700, fontSize: 14, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 8, alignSelf: "flex-start" }}>See our work <ArrowRight size={16} /></button>
+            {s.href ? (
+              <a href={s.href} style={{ background: T.green, color: "#fff", border: `1.5px solid ${T.green}`, borderRadius: 999, padding: "10px 18px", fontWeight: 700, fontSize: 14, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 8, alignSelf: "flex-start", textDecoration: "none" }}>Discover <ArrowRight size={16} /></a>
+            ) : (
+              <button onClick={() => go("micework", { service: s.key })} style={{ background: "#fff", color: T.green, border: `1.5px solid ${T.green}`, borderRadius: 999, padding: "10px 18px", fontWeight: 700, fontSize: 14, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 8, alignSelf: "flex-start" }}>See our work <ArrowRight size={16} /></button>
+            )}
           </div>
         ))}
       </div>
@@ -4695,6 +4699,24 @@ function MiceWorkPage({ go }) {
       {/* Real projects — each with a click-to-expand image gallery */}
       <h3 className="disp" style={{ fontWeight: 800, fontSize: "clamp(19px,2.4vw,24px)", color: T.ink, margin: "46px 0 20px" }}>Projects we delivered</h3>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
+        <div className="card-hover" style={{ background: "#fff", border: `1px solid ${T.line}`, borderRadius: 16, padding: 18, display: "flex", flexDirection: "column" }}>
+          <ProjectGallery folder="mice/realisations/destination-weddings" icon={Gift} />
+          <h3 className="disp" style={{ fontWeight: 700, fontSize: 16.5, margin: "0 0 7px", lineHeight: 1.35, color: T.ink }}>Destination Weddings</h3>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px", fontSize: 12.5, fontWeight: 600, color: "#6B7A70", marginBottom: 10 }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><MapPin size={13} strokeWidth={2} color={T.green} />Beach · Desert · Delta</span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><Users size={13} strokeWidth={2} color={T.green} />Full planning & guest logistics</span>
+          </div>
+          <p style={{ fontSize: 13.5, lineHeight: 1.55, color: "rgba(0,0,0,.8)", margin: "0 0 14px" }}>Venues, décor, vendors, travel & photography — your celebration in Senegal, handled end to end.</p>
+          <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: "#8A968E", marginBottom: 8 }}>What we handle</div>
+          <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
+            {["Venue selection", "Décor & celebration", "Vendors & catering", "Travel, accommodation & photography"].map((it) => (
+              <li key={it} style={{ fontSize: 12.5, lineHeight: 1.4, color: "rgba(0,0,0,.8)", display: "flex", gap: 7 }}>
+                <Check size={13} color={T.green} strokeWidth={2.5} style={{ flexShrink: 0, marginTop: 2 }} />{it}
+              </li>
+            ))}
+          </ul>
+          <a href="/destination-weddings.html" style={{ marginTop: 14, background: T.green, color: "#fff", border: `1.5px solid ${T.green}`, borderRadius: 999, padding: "10px 18px", fontWeight: 700, fontSize: 14, display: "inline-flex", alignItems: "center", gap: 8, alignSelf: "flex-start", textDecoration: "none" }}>Discover <ArrowRight size={16} /></a>
+        </div>
         {MICE_REALISATIONS.map((r) => (
           <div key={r.title} className="card-hover" style={{ background: "#fff", border: `1px solid ${T.line}`, borderRadius: 16, padding: 18, display: "flex", flexDirection: "column" }}>
             <ProjectGallery folder={`mice/realisations/${r.slug}`} icon={Mic} />
