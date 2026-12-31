@@ -2339,7 +2339,7 @@ function CarSearch({ go }) {
           <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 12, flexWrap: "wrap" }}>
             <span className="disp" style={{ fontWeight: 800, fontSize: 17, color: T.ink }}>{fmtXOF(price)} <span style={{ fontWeight: 500, fontSize: 12, color: "rgba(0,0,0,.8)" }}>/ vehicle · fixed rate</span></span>
             {!capOk && <span style={{ fontSize: 12.5, color: "#B3261E", fontWeight: 600 }}>This vehicle seats up to {veh.cap} passengers — pick a larger category.</span>}
-            {capOk && !tDate && <span style={{ fontSize: 12.5, color: "rgba(0,0,0,.8)" }}>Choose a date to book.</span>}
+            {capOk && !tDate && <span style={{ fontSize: 12.5, color: "#B3261E", fontWeight: 600 }}>Choose a date to book.</span>}
           </div>
         </>
       )}
@@ -8087,7 +8087,7 @@ function VehicleDetailPage({ mode, id, go, user }) {
               <button disabled={!ready} style={{ ...btnGold, marginLeft: "auto", opacity: ready ? 1 : 0.55, cursor: ready ? "pointer" : "not-allowed" }} onClick={book}>Book →</button>
             </div>
             {!capOk && <div style={{ fontSize: 12.5, color: T.laterite, marginTop: 8 }}>This vehicle seats up to {veh.cap} — pick a larger category or reduce passengers.</div>}
-            {capOk && !tDate && <div style={{ fontSize: 12.5, color: "rgba(0,0,0,.7)", marginTop: 8 }}>Choose a date to book.</div>}
+            {capOk && !tDate && <div style={{ fontSize: 12.5, color: "#B3261E", fontWeight: 600, marginTop: 8 }}>Choose a date to book.</div>}
           </div>
         </div>
         <div style={{ marginTop: 40 }}>
@@ -8162,7 +8162,7 @@ function VehicleDetailPage({ mode, id, go, user }) {
             <div><div className="disp" style={{ fontWeight: 800, fontSize: 24, color: T.green }}>{fmtXOF(daily)}<span style={{ fontSize: 12, fontWeight: 500, opacity: 0.6 }}> /day</span></div>{days > 0 && <div style={{ fontSize: 12, opacity: 0.7 }}>Total {days}d: <strong>{fmtXOF(total)}</strong></div>}<div style={{ fontSize: 11.5, opacity: 0.6, marginTop: 2 }}>Dakar only — rate varies outside Dakar.</div></div>
             <button disabled={!ready} style={{ ...btnGold, marginLeft: "auto", opacity: ready ? 1 : 0.55, cursor: ready ? "pointer" : "not-allowed" }} onClick={book}>Book →</button>
           </div>
-          {!ready && <div style={{ fontSize: 12.5, color: "rgba(0,0,0,.7)", marginTop: 8 }}>Enter a pick-up address and rental dates to continue.</div>}
+          {!ready && <div style={{ fontSize: 12.5, color: "#B3261E", fontWeight: 600, marginTop: 8 }}>Enter a pick-up address and rental dates to continue.</div>}
         </div>
       </div>
       <style>{`@media(max-width:820px){.veh-cols{grid-template-columns:minmax(0,1fr) !important}}`}</style>
