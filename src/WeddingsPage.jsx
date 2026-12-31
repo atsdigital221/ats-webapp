@@ -106,7 +106,7 @@ const WED_HTML = `
         <div class="a-form-grid">
           <label>Full name<input name="name" required></label>
           <label>Email<input type="email" name="email" required></label>
-          <label>Phone / WhatsApp<input name="phone"></label>
+          <label>Phone / WhatsApp<input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+221 …"></label>
           <label>Wedding date<input type="date" name="wedding_date"></label>
           <label>Number of guests<input type="number" min="1" name="guests"></label>
           <label>Location / region<input name="location" placeholder="Dakar, Saly, Saloum…"></label>
@@ -187,11 +187,23 @@ export default function WeddingsPage() {
     if (f) {
       const msg = root.querySelector("#wmsg");
       const btn = root.querySelector("#wsubmit");
+      const ph = f.querySelector('input[name="phone"]');
+      if (ph) {
+        const onPh = () => { const v = ph.value; const plus = v.trim().charAt(0) === "+"; ph.value = (plus ? "+" : "") + v.replace(/[^0-9]/g, ""); };
+        ph.addEventListener("input", onPh);
+        cleanups.push(() => ph.removeEventListener("input", onPh));
+      }
       const onSubmit = (e) => {
         e.preventDefault();
         if (f.botcheck && f.botcheck.checked) return;
         msg.className = "a-form-msg";
         msg.textContent = "";
+        const ni = f.querySelector('input[name="name"]');
+        const ei = f.querySelector('input[name="email"]');
+        const nm = ((ni && ni.value) || "").trim();
+        const em = ((ei && ei.value) || "").trim();
+        if (!nm) { msg.className = "a-form-msg err"; msg.textContent = "Please enter your name."; if (ni) ni.focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.className = "a-form-msg err"; msg.textContent = "Please enter a valid email address."; if (ei) ei.focus(); return; }
         btn.disabled = true;
         const old = btn.textContent;
         btn.textContent = "Sending\u2026";
