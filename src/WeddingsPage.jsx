@@ -193,6 +193,10 @@ export default function WeddingsPage() {
         ph.addEventListener("input", onPh);
         cleanups.push(() => ph.removeEventListener("input", onPh));
       }
+      const dt = f.querySelector('input[name="wedding_date"]');
+      const _n = new Date();
+      const today = _n.getFullYear() + "-" + String(_n.getMonth() + 1).padStart(2, "0") + "-" + String(_n.getDate()).padStart(2, "0");
+      if (dt) dt.min = today;
       const onSubmit = (e) => {
         e.preventDefault();
         if (f.botcheck && f.botcheck.checked) return;
@@ -204,6 +208,7 @@ export default function WeddingsPage() {
         const em = ((ei && ei.value) || "").trim();
         if (!nm) { msg.className = "a-form-msg err"; msg.textContent = "Please enter your name."; if (ni) ni.focus(); return; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.className = "a-form-msg err"; msg.textContent = "Please enter a valid email address."; if (ei) ei.focus(); return; }
+        if (dt && dt.value && dt.value < today) { msg.className = "a-form-msg err"; msg.textContent = "Please choose a future wedding date."; dt.focus(); return; }
         btn.disabled = true;
         const old = btn.textContent;
         btn.textContent = "Sending\u2026";
