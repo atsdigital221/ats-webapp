@@ -99,9 +99,9 @@ const VEHICLES = [
   { name: "Renault Mégane", cap: 3, bags: 2, type: "Berline", slug: "standard-sedan" }, { name: "Honda Accord", cap: 3, bags: 2, type: "Berline", slug: "premium-sedan" }, { name: "Mercedes-Benz S-Class", cap: 3, bags: 3, type: "Berline", slug: "luxury-sedan" },
   { name: "Standard SUV", cap: 4, bags: 3, type: "SUV", slug: "standard-suv" }, { name: "Toyota Prado VX", cap: 4, bags: 3, type: "SUV", slug: "premium-suv" }, { name: "Toyota Land Cruiser LC300", cap: 4, bags: 4, type: "SUV", slug: "luxury-suv" },
   { name: "Standard Van", cap: 14, bags: 8, type: "Van", slug: "standard-minivan" }, { name: "Premium Van", cap: 7, bags: 5, type: "Van", slug: "premium-minivan" }, { name: "Luxury Van", cap: 7, bags: 5, type: "Van", slug: "luxury-minivan" },
-  { name: "Coaster coach (22)", cap: 22, bags: 15, type: "Bus", slug: "coaster-22" }, { name: "Minicoach (33)", cap: 33, bags: 20, type: "Bus", slug: "minicoach-33" }, { name: "Motorcoach (50)", cap: 50, bags: 30, type: "Bus", slug: "motorcoach-50" },
+  { name: "Coaster coach (24)", cap: 24, bags: 15, type: "Bus", slug: "coaster-22" }, { name: "Minicoach (33)", cap: 33, bags: 20, type: "Bus", slug: "minicoach-33" }, { name: "Motorcoach (50)", cap: 50, bags: 30, type: "Bus", slug: "motorcoach-50" },
 ];
-const RATES = {"airport": [25000, 35000, 200000, 40000, 55000, 250000, 90000, 130000, 150000, 65000, 90000, 180000], "dakar": [85000, 100000, 250000, 95000, 150000, 350000, 150000, 180000, 250000, 115000, 170000, 325000], "bandia": [85000, 100000, 250000, 95000, 150000, 350000, 150000, 180000, 250000, 115000, 170000, 325000], "joal": [110000, 125000, 315000, 120000, 190000, 445000, 190000, 230000, 315000, 150000, 215000, 410000], "ndangane": [150000, 180000, 445000, 170000, 265000, 620000, 265000, 320000, 445000, 210000, 300000, 580000], "palmarin": [145000, 170000, 430000, 165000, 260000, 605000, 260000, 310000, 430000, 200000, 290000, 560000], "toubacouta": [235000, 280000, 695000, 265000, 415000, 970000, 415000, 500000, 695000, 325000, 470000, 905000], "lompoul": [115000, 135000, 335000, 125000, 200000, 465000, 200000, 240000, 335000, 155000, 230000, 435000], "stlouis": [165000, 195000, 490000, 185000, 295000, 690000, 295000, 355000, 490000, 230000, 330000, 635000], "kedougou": [375000, 440000, 1095000, 415000, 660000, 1535000, 660000, 790000, 1095000, 515000, 740000, 1425000], "ziguinchor": [255000, 300000, 750000, 285000, 450000, 1050000, 450000, 540000, 750000, 350000, 505000, 975000], "capskirring": [290000, 340000, 845000, 320000, 510000, 1185000, 510000, 610000, 845000, 395000, 570000, 1100000]};
+const RATES = {"airport": [25000, 35000, 200000, 40000, 55000, 250000, 90000, 130000, 150000, 150000, 200000, 250000], "dakar": [85000, 100000, 250000, 95000, 150000, 350000, 150000, 180000, 250000, 115000, 170000, 325000], "bandia": [85000, 100000, 250000, 95000, 150000, 350000, 150000, 180000, 250000, 115000, 170000, 325000], "joal": [110000, 125000, 315000, 120000, 190000, 445000, 190000, 230000, 315000, 150000, 215000, 410000], "ndangane": [150000, 180000, 445000, 170000, 265000, 620000, 265000, 320000, 445000, 210000, 300000, 580000], "palmarin": [145000, 170000, 430000, 165000, 260000, 605000, 260000, 310000, 430000, 200000, 290000, 560000], "toubacouta": [235000, 280000, 695000, 265000, 415000, 970000, 415000, 500000, 695000, 325000, 470000, 905000], "lompoul": [115000, 135000, 335000, 125000, 200000, 465000, 200000, 240000, 335000, 155000, 230000, 435000], "stlouis": [165000, 195000, 490000, 185000, 295000, 690000, 295000, 355000, 490000, 230000, 330000, 635000], "kedougou": [375000, 440000, 1095000, 415000, 660000, 1535000, 660000, 790000, 1095000, 515000, 740000, 1425000], "ziguinchor": [255000, 300000, 750000, 285000, 450000, 1050000, 450000, 540000, 750000, 350000, 505000, 975000], "capskirring": [290000, 340000, 845000, 320000, 510000, 1185000, 510000, 610000, 845000, 395000, 570000, 1100000]};
 const tierOf = (pax) => (pax <= 2 ? "p12" : pax <= 4 ? "p34" : "grp");
 const PAX_GROUP = 10;   // 10+ travelers = group booking, custom-priced on request
 const PAX_MAX_BOOK = 9; // max directly bookable/payable travelers across all packages
@@ -764,6 +764,63 @@ function filtersFromUrl(pathname, search) {
   return f;
 }
 
+// ---- SEO: per-page title, description, canonical and social tags ----
+const SITE = "https://africatourismsolutions.com";
+const SEO_DEFAULT_IMG = SITE + "/dakar2026-hero.webp";
+const SX = " | Africa Tourism Solutions";
+function seoForPage(page) {
+  const p = page || { name: "home" };
+  switch (p.name) {
+    case "home": return { title: "Africa Tourism Solutions \u2014 Tours, Transfers & Travel in Senegal", description: "Dakar-based travel agency: curated tours and excursions across Senegal, airport transfers, car hire, flights, MICE and tailor-made trips. Discover the land of Teranga." };
+    case "tours": return { title: "Tours & Excursions in Senegal" + SX, description: "Browse curated tours and excursions across Senegal \u2014 Dakar, Gor\u00e9e, Sine Saloum, Saint-Louis, Casamance and more, with a trusted local agency." };
+    case "tour": { const t = TOURS.find((x) => x.id === p.id); return t ? { title: t.name + SX, description: t.desc || "" } : { title: "Tour" + SX }; }
+    case "builder": return { title: "Trip Builder \u2014 Plan a Tailor-Made Senegal Trip" + SX, description: "Design your custom Senegal itinerary with Africa Tourism Solutions \u2014 tours, transfers, hotels and flights in one tailored quote." };
+    case "transport": return { title: "Airport Transfers & Car Hire in Senegal" + SX, description: "Private airport transfers (AIBD) and car rental across Dakar and Senegal \u2014 fixed rates and professional drivers." };
+    case "vehicle": { const list = p.mode === "rental" ? CARS : VEHICLES; const v = list.find((x) => x.slug === p.id); const kind = p.mode === "rental" ? "Car Hire" : "Private Transfer"; return v ? { title: v.name + " \u2014 " + kind + SX, description: v.name + " for " + kind.toLowerCase() + " in Senegal with Africa Tourism Solutions." } : { title: kind + SX }; }
+    case "flights": case "flightQuote": return { title: "Flights to Senegal & Beyond" + SX, description: "Flight booking and ticketing for Senegal and international destinations with Africa Tourism Solutions." };
+    case "events": case "micework": return { title: "Events & MICE in Senegal" + SX, description: "Conferences, incentives, meetings and events in Senegal \u2014 full event management by Africa Tourism Solutions." };
+    case "corporate": return { title: "Corporate Travel Management" + SX, description: "Business travel management for companies operating in and travelling to Senegal." };
+    case "agents": return { title: "Agents & B2B \u2014 DMC Senegal" + SX, description: "Partner with Africa Tourism Solutions: B2B rates and full DMC services across Senegal." };
+    case "blog": return { title: "Blog \u2014 Senegal Travel Stories" + SX, description: "Travel stories, destinations and culture of Senegal by Africa Tourism Solutions: Gor\u00e9e, Sine Saloum, Cap Skirring, the Lompoul desert and more." };
+    case "article": { const a = BLOG.find((x) => x.slug === p.slug); return a ? { title: a.title + SX, description: a.excerpt || "", image: a.hero ? (a.hero.startsWith("http") ? a.hero : SITE + a.hero) : SEO_DEFAULT_IMG } : { title: "Blog" + SX }; }
+    case "about": return { title: "About Us" + SX, description: "Africa Tourism Solutions is a Dakar-based destination management company (DMC) for Senegal and West Africa." };
+    case "contact": return { title: "Contact" + SX, description: "Get in touch with Africa Tourism Solutions in Dakar for tours, transfers, flights and tailor-made trips in Senegal." };
+    case "dakar2026": return { title: "Dakar 2026 \u2014 Youth Olympic Games \u00b7 Things to do in Dakar" + SX, description: "Visiting Senegal for the Dakar 2026 Youth Olympic Games? Curated tours, excursions and cultural experiences in Dakar, the Petite C\u00f4te and Sine Saloum." };
+    case "terms": return { title: "Terms & Cancellation Policy" + SX, description: "Booking terms, cancellation and refund policy for Africa Tourism Solutions." };
+    case "account": case "cart": case "admin": case "agent": case "transferCheckout": case "rentalCheckout": return { title: "Africa Tourism Solutions", description: "", noindex: true };
+    default: return { title: "Africa Tourism Solutions \u2014 Tours & Travel in Senegal", description: "Curated tours, transfers and tailor-made trips in Senegal." };
+  }
+}
+function setMetaTag(attr, key, content) {
+  let el = document.head.querySelector("meta[" + attr + '="' + key + '"]');
+  if (!el) { el = document.createElement("meta"); el.setAttribute(attr, key); document.head.appendChild(el); }
+  el.setAttribute("content", content);
+}
+function SEO({ page }) {
+  useEffect(() => {
+    try {
+      const m = seoForPage(page);
+      const url = SITE + pageToUrl(page);
+      const img = m.image || SEO_DEFAULT_IMG;
+      const desc = m.description || "";
+      document.title = m.title;
+      setMetaTag("name", "description", desc);
+      setMetaTag("name", "robots", m.noindex ? "noindex, nofollow" : "index, follow");
+      let link = document.head.querySelector('link[rel="canonical"]');
+      if (!link) { link = document.createElement("link"); link.setAttribute("rel", "canonical"); document.head.appendChild(link); }
+      link.setAttribute("href", url);
+      setMetaTag("property", "og:title", m.title);
+      setMetaTag("property", "og:description", desc);
+      setMetaTag("property", "og:url", url);
+      setMetaTag("property", "og:image", img);
+      setMetaTag("name", "twitter:title", m.title);
+      setMetaTag("name", "twitter:description", desc);
+      setMetaTag("name", "twitter:image", img);
+    } catch { /* ignore */ }
+  }, [page]);
+  return null;
+}
+
 // ---- Maintenance mode: set VITE_MAINTENANCE=1 in Vercel to block the public site. ----
 // The team enters the access code (VITE_ACCESS_CODE, default below) once per browser,
 // or opens any URL with ?access=<code>. Turn off by removing VITE_MAINTENANCE and redeploying.
@@ -1276,6 +1333,7 @@ export default function ATSPlatformPreview() {
       `}</style>
 
       <Nav {...ctx} page={page} overHero={page.name === "home"} />
+      <SEO page={page} />
       {page.name !== "home" && <div style={{ height: 60 }} />}
       {booking ? (
         <BookingModal tour={booking} user={user} onClose={() => setBooking(null)} onConfirm={confirmBooking} onAddToCart={addToCart} />
@@ -2225,7 +2283,7 @@ function CarSearch({ go }) {
               </div>
               <ChevronDown size={15} style={{ opacity: 0.5, flexShrink: 0 }} />
             </div>
-            {vehPicker && <VehiclePickerModal prices={prices} vmap={vmap} pax={pax} onSelect={(i) => { setVehI(i); setVehPicker(false); }} onClose={() => setVehPicker(false)} />}
+            {vehPicker && <VehiclePickerModal prices={prices} vmap={vmap} pax={pax} onSelect={(i) => { setVehI(i); setPax((p) => Math.min(p, VEHICLES[i].cap)); setVehPicker(false); }} onClose={() => setVehPicker(false)} />}
             <HField Ico={Calendar} label="Transfer date">
               <RangeDate from={tDate} to={tDate} onChange={(f) => setTDate(f)} triggerStyle={{ background: "transparent", border: "none", padding: 0 }} wide single minDate={todayStr} />
             </HField>
@@ -2249,7 +2307,7 @@ function CarSearch({ go }) {
                       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                         <button onClick={() => setPax((p) => Math.max(1, p - 1))} disabled={pax <= 1} aria-label="Less" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20, opacity: pax <= 1 ? 0.4 : 1, cursor: pax <= 1 ? "not-allowed" : "pointer" }}>−</button>
                         <span style={{ fontWeight: 600, minWidth: 20, textAlign: "center", fontSize: 15 }}>{pax}</span>
-                        <button onClick={() => setPax((p) => Math.min(50, p + 1))} aria-label="More" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20 }}>+</button>
+                        <button onClick={() => setPax((p) => Math.min(veh.cap, p + 1))} aria-label="More" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20 }}>+</button>
                       </div>
                     </div>
                   </div>
@@ -2266,7 +2324,7 @@ function CarSearch({ go }) {
                       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                         <button onClick={() => setPax((p) => Math.max(1, p - 1))} disabled={pax <= 1} aria-label="Less" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20, opacity: pax <= 1 ? 0.4 : 1, cursor: pax <= 1 ? "not-allowed" : "pointer" }}>−</button>
                         <span style={{ fontWeight: 600, minWidth: 20, textAlign: "center", fontSize: 15 }}>{pax}</span>
-                        <button onClick={() => setPax((p) => Math.min(50, p + 1))} aria-label="More" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20 }}>+</button>
+                        <button onClick={() => setPax((p) => Math.min(veh.cap, p + 1))} aria-label="More" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20 }}>+</button>
                       </div>
                     </div>
                     <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 16 }}>
@@ -5978,16 +6036,6 @@ function GoogleReviews() {
 }
 
 function Dakar2026Page({ go, favorites, toggleFavorite, setBooking }) {
-  useEffect(() => {
-    const prevTitle = document.title;
-    document.title = "Dakar 2026 — Youth Olympic Games · Things to do in Dakar | ATS";
-    let m = document.querySelector('meta[name="description"]');
-    const created = !m;
-    const prevDesc = m ? m.getAttribute("content") : null;
-    if (!m) { m = document.createElement("meta"); m.setAttribute("name", "description"); document.head.appendChild(m); }
-    m.setAttribute("content", "Visiting Senegal for the Dakar 2026 Youth Olympic Games (31 Oct–13 Nov)? Curated tours, excursions and cultural experiences in Dakar, the Petite Cote and Sine Saloum with Africa Tourism Solutions.");
-    return () => { document.title = prevTitle; if (created && m.parentNode) m.parentNode.removeChild(m); else if (prevDesc != null) m.setAttribute("content", prevDesc); };
-  }, []);
   const heroUrl = "/dakar2026-hero.webp";
   const pick = (ids) => ids.map((id) => TOURS.find((t) => t.id === id)).filter(Boolean);
   const soloPicks = pick(["monument", "ndangane", "lions", "lacrose", "ngor", "market"]);
@@ -7516,8 +7564,8 @@ const useVehiclePhotoMap = () => { const m = usePhotoMap("vehicles"); return { .
 // ---- Transfers: fixed point-to-point routes (both directions), per-vehicle price ----
 const TRANSFER_ROUTES = [
   { id: "aibd-dakar", name: "AIBD ⇄ Dakar", prices: RATES.airport },
-  { id: "aibd-saly", name: "AIBD ⇄ Saly", prices: [40000, 60000, 120000, 65000, 90000, 240000, 130000, 120000, 180000, 80000, 110000, 220000] },
-  { id: "dakar-saly", name: "Dakar ⇄ Saly", prices: [45000, 65000, 130000, 70000, 100000, 260000, 140000, 130000, 190000, 90000, 120000, 240000] },
+  { id: "aibd-saly", name: "AIBD ⇄ Saly", prices: [40000, 60000, 120000, 65000, 90000, 240000, 130000, 120000, 180000, 150000, 200000, 250000] },
+  { id: "dakar-saly", name: "Dakar ⇄ Saly", prices: [45000, 65000, 130000, 70000, 100000, 260000, 140000, 130000, 190000, 150000, 200000, 300000] },
 ];
 // Directional route list for the hero transfer search (same prices both ways)
 const TRANSFER_DIRECTIONS = [
@@ -7529,7 +7577,7 @@ const TRANSFER_DIRECTIONS = [
   { id: "saly-dakar", from: "Saly", to: "Dakar", pricesId: "dakar-saly" },
 ];
 
-// ---- Car rental fleet (self-drive). daily = "Full Day Hire (Dakar)". Photos: bucket "rentals/{slug}.*" ----
+// ---- Car rental fleet (with driver, fuel NOT included). daily = per-vehicle day rate (Dakar). Photos: bucket "rentals/{slug}.*" ----
 // transmission/fuel/seats are best-guess defaults — adjust if needed.
 const CARS = [
   { id: "megane", name: "Renault Megane", type: "Berline Standard", year: 2021, seats: 5, bags: 2, transmission: "Manual", fuel: "Petrol", daily: 50000, location: "Dakar", available: true, slug: "renault-megane" },
@@ -7939,7 +7987,6 @@ function VehicleDetailPage({ mode, id, go, user }) {
   const [dateTo, setDateTo] = useState("");
   const [puTime, setPuTime] = useState("10 h 30");
   const [doTime, setDoTime] = useState("10 h 30");
-  const [fuel, setFuel] = useState("with");
 
   const back = () => (window.history.length > 1 ? window.history.back() : go("home"));
   const card = { background: "#fff", border: `1px solid ${T.line}`, borderRadius: 18, padding: 22, minWidth: 0 };
@@ -7993,7 +8040,7 @@ function VehicleDetailPage({ mode, id, go, user }) {
                 </div>
                 <ChevronDown size={15} style={{ opacity: 0.5, flexShrink: 0 }} />
               </div>
-              {vehPicker && <VehiclePickerModal prices={prices} vmap={vmap} pax={pax} onSelect={(i) => { setVehIndex(i); setVehPicker(false); }} onClose={() => setVehPicker(false)} />}
+              {vehPicker && <VehiclePickerModal prices={prices} vmap={vmap} pax={pax} onSelect={(i) => { setVehIndex(i); setPax((p) => Math.min(p, VEHICLES[i].cap)); setVehPicker(false); }} onClose={() => setVehPicker(false)} />}
               <HField Ico={Calendar} label="Transfer date">
                 <RangeDate from={tDate} to={tDate} onChange={(f) => setTDate(f)} triggerStyle={{ background: "transparent", border: "none", padding: 0 }} wide single minDate={todayStr} />
               </HField>
@@ -8052,7 +8099,7 @@ function VehicleDetailPage({ mode, id, go, user }) {
   const car = CARS.find((c) => c.id === carId) || CARS[0];
   const effTo = dateTo || dateFrom;
   const days = dateFrom ? Math.max(1, Math.round((new Date(effTo + "T00:00:00") - new Date(dateFrom + "T00:00:00")) / 86400000)) : 0;
-  const daily = fuel === "without" ? Math.max(0, car.daily - FUEL_PER_DAY) : car.daily;
+  const daily = car.daily;
   const total = daily * (days || 1);
   const ready = pickup.trim() && dateFrom;
   const book = () => {
@@ -8062,8 +8109,8 @@ function VehicleDetailPage({ mode, id, go, user }) {
     const cName = `${car.name} or similar`;
     go("rentalCheckout", { detail: {
       title: "Confirm your car rental", total, image: cmap[car.slug] || null, carName: cName, carType: car.type,
-      rows: [["Vehicle", cName], ["Pick-up", `${pickup} · ${dateFrom} ${puTime}`], ["Return", `${dropoff || pickup} · ${effTo} ${doTime}`], ["Duration", `${days} day${days > 1 ? "s" : ""}`], ["Fuel", fuel === "with" ? "Included" : "Not included"], ["Daily rate", fmtXOF(daily)]],
-      record: { tour: { emoji: "🚗", name: `${cName} — ${days}-day rental`, pole: "Car rental", dur: period, thumb: cmap[car.slug] || null }, date: period, adults: car.seats, children: 0, infants: 0, rental: { car: cName, pickup, dropoff: dropoff || pickup, dateFrom, dateTo: effTo, puTime, doTime, days, daily, fuel: fuel === "with" ? "Included" : "Not included" } },
+      rows: [["Vehicle", cName], ["Pick-up", `${pickup} · ${dateFrom} ${puTime}`], ["Return", `${dropoff || pickup} · ${effTo} ${doTime}`], ["Duration", `${days} day${days > 1 ? "s" : ""}`], ["Driver", "Included"], ["Fuel", "Not included"], ["Daily rate", fmtXOF(daily)]],
+      record: { tour: { emoji: "🚗", name: `${cName} — ${days}-day rental`, pole: "Car rental", dur: period, thumb: cmap[car.slug] || null }, date: period, adults: car.seats, children: 0, infants: 0, rental: { car: cName, pickup, dropoff: dropoff || pickup, dateFrom, dateTo: effTo, puTime, doTime, days, daily, fuel: "Not included", withDriver: true } },
     } });
   };
   return (
@@ -8105,12 +8152,8 @@ function VehicleDetailPage({ mode, id, go, user }) {
               <TimeField label="Pick-up time" value={puTime} onChange={setPuTime} />
               <TimeField label="Drop-off time" value={doTime} onChange={setDoTime} />
             </div>
-            <div style={{ display: "flex", gap: 8 }}>
-              {[["with", "With fuel"], ["without", "Without fuel"]].map(([k, l]) => (
-                <button key={k} onClick={() => setFuel(k)} style={{ flex: 1, border: `1.5px solid ${fuel === k ? T.green : T.line}`, background: fuel === k ? T.green : "#fff", color: fuel === k ? "#fff" : T.ink, borderRadius: 10, padding: "9px 8px", fontWeight: 600, fontSize: 13, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 5, fontFamily: "inherit" }}><Fuel size={13} /> {l}</button>
-              ))}
-            </div>
           </div>
+          <div style={{ marginTop: 10, background: "#FFF8E8", border: `1px solid ${T.line}`, borderRadius: 10, padding: "10px 12px", fontSize: 12.5, lineHeight: 1.55, color: "rgba(0,0,0,.72)" }}><strong>Good to know:</strong> all our car rentals come <strong>with a driver</strong>; fuel is not included. Outside Dakar, driver accommodation fees apply if the driver must stay overnight on site with the client.</div>
           <div style={{ display: "flex", alignItems: "flex-end", gap: 12, marginTop: 16 }}>
             <div><div className="disp" style={{ fontWeight: 800, fontSize: 24, color: T.green }}>{fmtXOF(daily)}<span style={{ fontSize: 12, fontWeight: 500, opacity: 0.6 }}> /day</span></div>{days > 0 && <div style={{ fontSize: 12, opacity: 0.7 }}>Total {days}d: <strong>{fmtXOF(total)}</strong></div>}<div style={{ fontSize: 11.5, opacity: 0.6, marginTop: 2 }}>Dakar only — rate varies outside Dakar.</div></div>
             <button disabled={!ready} style={{ ...btnGold, marginLeft: "auto", opacity: ready ? 1 : 0.55, cursor: ready ? "pointer" : "not-allowed" }} onClick={book}>Book →</button>
@@ -8203,7 +8246,7 @@ function TransferWidget({ addBooking, compact, user, go }) {
                   <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                     <button onClick={() => setPax((p) => Math.max(1, p - 1))} disabled={pax <= 1} aria-label="Less" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20, opacity: pax <= 1 ? 0.4 : 1, cursor: pax <= 1 ? "not-allowed" : "pointer" }}>−</button>
                     <span style={{ fontWeight: 600, minWidth: 20, textAlign: "center", fontSize: 15 }}>{pax}</span>
-                    <button onClick={() => setPax((p) => Math.min(50, p + 1))} aria-label="More" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20 }}>+</button>
+                    <button onClick={() => setPax((p) => Math.min(veh.cap, p + 1))} aria-label="More" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20 }}>+</button>
                   </div>
                 </div>
               </div>
@@ -8220,7 +8263,7 @@ function TransferWidget({ addBooking, compact, user, go }) {
                   <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                     <button onClick={() => setPax((p) => Math.max(1, p - 1))} disabled={pax <= 1} aria-label="Less" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20, opacity: pax <= 1 ? 0.4 : 1, cursor: pax <= 1 ? "not-allowed" : "pointer" }}>−</button>
                     <span style={{ fontWeight: 600, minWidth: 20, textAlign: "center", fontSize: 15 }}>{pax}</span>
-                    <button onClick={() => setPax((p) => Math.min(50, p + 1))} aria-label="More" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20 }}>+</button>
+                    <button onClick={() => setPax((p) => Math.min(veh.cap, p + 1))} aria-label="More" style={{ ...btnCircle, width: 44, height: 44, fontSize: 20 }}>+</button>
                   </div>
                 </div>
                 <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 16 }}>
@@ -8248,9 +8291,8 @@ function TransferWidget({ addBooking, compact, user, go }) {
 }
 
 // ---------------- CAR RENTAL ----------------
-// Fuel is included in the daily rate below. "Without fuel" deducts this per-day
-// placeholder estimate (to be replaced with the transport team's real prices).
-const FUEL_PER_DAY = 15000;
+// Rentals are WITH DRIVER and fuel is NOT included; the daily rate is per vehicle/day.
+// Outside Dakar, driver accommodation fees apply if an overnight stay is required.
 
 const toHOpt = (t) => (t || "").includes(":") ? t.replace(":", " h ") : (t || ""); // "10:30" (hero payload) → "10 h 30" (TIME_OPTS)
 
@@ -8275,19 +8317,15 @@ function CarRentalWidget({ addBooking, user, initial, onSearched }) {
     if (initial.pickup && initial.dateFrom) setSearched(true);
   }, [initial]);
   const [checkout, setCheckout] = useState(null);
-  const [fuelById, setFuelById] = useState({}); // car.id -> "with" | "without"
   const cmap = usePhotoMap("rentals");
 
   const effTo = dateTo || dateFrom; // empty "to" = single-day rental
   const days = dateFrom ? Math.max(1, Math.round((new Date(effTo + "T00:00:00") - new Date(dateFrom + "T00:00:00")) / 86400000)) : 0;
   const canSearch = pickup.trim() && dateFrom;
   useEffect(() => { onSearched && onSearched(!!(searched && canSearch)); }, [searched, canSearch, onSearched]);
-  const getFuel = (id) => fuelById[id] ?? "with";
-  const dailyFor = (car, fuel) => fuel === "without" ? Math.max(0, car.daily - FUEL_PER_DAY) : car.daily;
 
   const openCheckout = (car) => {
-    const fuel = getFuel(car.id);
-    const daily = dailyFor(car, fuel);
+    const daily = car.daily;
     const total = daily * days;
     const single = effTo === dateFrom;
     const period = single ? dateFrom : `${dateFrom} → ${effTo}`;
@@ -8302,14 +8340,15 @@ function CarRentalWidget({ addBooking, user, initial, onSearched }) {
         ["Pick-up", `${pickup} · ${dateFrom} ${puTime}`],
         ["Return", `${dropoff || pickup} · ${dateFrom !== effTo ? effTo : dateFrom} ${doTime}`],
         ["Duration", `${days} day${days > 1 ? "s" : ""}`],
-        ["Fuel", fuel === "with" ? "Included" : "Not included"],
+        ["Driver", "Included"],
+        ["Fuel", "Not included"],
         ["Daily rate", fmtXOF(daily)],
       ],
       record: {
         tour: { emoji: "🚗", name: `${car.name} or similar — ${days}-day rental`, pole: "Car rental", dur: period, thumb: cmap[car.slug] || null },
         date: period,
         adults: car.seats, children: 0, infants: 0,
-        rental: { car: `${car.name} or similar`, pickup, dropoff: dropoff || pickup, dateFrom, dateTo: effTo, puTime, doTime, days, daily, fuel: fuel === "with" ? "Included" : "Not included" },
+        rental: { car: `${car.name} or similar`, pickup, dropoff: dropoff || pickup, dateFrom, dateTo: effTo, puTime, doTime, days, daily, fuel: "Not included", withDriver: true },
       },
     });
   };
@@ -8360,18 +8399,9 @@ function CarRentalWidget({ addBooking, user, initial, onSearched }) {
                     <span style={{ ...pill(T.indigo), display: "inline-flex", alignItems: "center", gap: 4 }}><MapPin size={12} /> {car.location}</span>
                   </div>
                   {(() => {
-                    const fuel = getFuel(car.id);
-                    const daily = dailyFor(car, fuel);
+                    const daily = car.daily;
                     return (
                       <>
-                        <div style={{ display: "flex", gap: 6, marginBottom: 10 }}>
-                          {[["with", "With fuel"], ["without", "Without fuel"]].map(([k, l]) => (
-                            <button key={k} onClick={() => setFuelById((m) => ({ ...m, [car.id]: k }))}
-                              style={{ flex: 1, border: `1.5px solid ${fuel === k ? T.green : T.line}`, background: fuel === k ? T.green : "#fff", color: fuel === k ? "#fff" : T.ink, borderRadius: 10, padding: "6px 8px", fontWeight: 600, fontSize: 12, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 5 }}>
-                              <Fuel size={13} /> {l}
-                            </button>
-                          ))}
-                        </div>
                         <div style={{ marginTop: "auto", display: "flex", alignItems: "flex-end", gap: 10 }}>
                           <div>
                             <div style={{ fontWeight: 800, fontSize: 18, color: T.green }} className="disp">{fmtXOF(daily)}<span style={{ fontSize: 12, fontWeight: 500, opacity: 0.6 }}> /day</span></div>
@@ -8422,6 +8452,7 @@ function TransportPage({ addBooking, notify, user, go, initialRental }) {
         </div>
       ) : (
         <div style={{ display: "grid", gap: 22 }}>
+          <div style={{ background: "#FFF8E8", border: `1px solid ${T.line}`, borderRadius: 12, padding: "12px 16px", fontSize: 13, lineHeight: 1.55, color: "rgba(0,0,0,.75)" }}><strong>Good to know:</strong> all our car rentals come <strong>with a driver</strong>; fuel is not included. Outside Dakar, driver accommodation fees apply if the driver must stay overnight on site with the client.</div>
           <CarRentalWidget addBooking={addBooking} user={user} initial={initialRental} onSearched={setRentalSearched} />
           {!rentalSearched && <CarVehicleGrid go={go} />}
         </div>
@@ -8588,7 +8619,6 @@ const setSEO = (title, description) => {
 
 function BlogPage({ go }) {
   useEffect(() => {
-    setSEO("Blog — Africa Tourism Solutions", "Récits de voyage, destinations et culture du Sénégal par Africa Tourism Solutions : Gorée, Sine Saloum, Cap Skirring, désert de Lompoul et bien plus.");
     window.scrollTo({ top: 0 });
   }, []);
   const [feat, ...rest] = BLOG;
@@ -8625,7 +8655,6 @@ function ArticlePage({ slug, go }) {
   const a = BLOG.find((x) => x.slug === slug) || BLOG[0];
   const [lightbox, setLightbox] = useState(null);
   useEffect(() => {
-    setSEO(`${a.title} — Africa Tourism Solutions`, a.excerpt);
     window.scrollTo({ top: 0 });
     let s;
     try {
