@@ -84,9 +84,9 @@ section{position:relative}
 .a-form{max-width:720px;margin:30px auto 0;background:#fff;border-radius:14px;padding:clamp(22px,4vw,34px);text-align:left;color:#2A2622;box-shadow:0 18px 50px rgba(0,0,0,.25)}
 .a-form .hp{display:none!important}
 .a-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
-.a-form label{display:flex;flex-direction:column;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:#5a5048;gap:6px;font-family:'Jost',sans-serif}
+.a-form label{display:flex;flex-direction:column;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:#5a5048;gap:6px;font-family:'Jost',sans-serif;min-width:0}
 .a-form label.full{grid-column:1/-1}
-.a-form input,.a-form textarea{font-family:'Jost',sans-serif;font-size:15px;color:#2A2622;border:1px solid #e3ddd2;border-radius:8px;padding:11px 12px;background:#fdfbf7;outline:0;transition:border .15s;width:100%}
+.a-form input,.a-form textarea{font-family:'Jost',sans-serif;font-size:15px;color:#2A2622;border:1px solid #e3ddd2;border-radius:8px;padding:11px 12px;background:#fdfbf7;outline:0;transition:border .15s;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
 .a-form input:focus,.a-form textarea:focus{border-color:#B08D3F}
 .a-form textarea{resize:vertical}
 .a-form .btn-gold{margin-top:18px;border:0;cursor:pointer}
@@ -95,7 +95,12 @@ section{position:relative}
 .a-form-msg.err{color:#B3261E}
 .a-email-alt{margin-top:20px;font-size:13px;opacity:.9}
 .a-email-alt a{color:#F0D79A;text-decoration:underline}
-@media(max-width:560px){.a-form-grid{grid-template-columns:1fr}}
+@media(max-width:560px){
+.a-form-grid{grid-template-columns:1fr}
+.a-form{padding:20px 16px}
+.a-cta{flex-direction:column;align-items:stretch}
+.a-cta .btn-gold,.a-cta .btn-ghost-a{width:100%;text-align:center;justify-content:center}
+}
 @media(max-width:860px){.a-hero,.a-split,.a-pillars,.a-gallery{grid-template-columns:1fr}.a-pillars{grid-template-columns:1fr 1fr}.a-hero-img{order:-1;min-height:300px}.a-split-img{min-height:320px}.a-gal-tall{min-height:380px}}
 @media(max-width:480px){.a-pillars{grid-template-columns:1fr}}
 
@@ -202,7 +207,7 @@ section{position:relative}
 .lb-count{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.8);font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.12em}
 @media(max-width:480px){.lb-btn{width:44px;height:44px;font-size:22px}.lb-prev{left:8px}.lb-next{right:8px}}
 
-body{background:#FBF8F3}
+html,body{background:#FBF8F3;overflow-x:hidden}
 </style>
 </head>
 <body>
