@@ -4362,7 +4362,7 @@ function FlightQuotePage({ notify, user, go, initial, initialLegs }) {
 const MICE_LINES = [
   { key: "conferences", icon: Mic, name: "Conferences & summits", blurb: "Venues, AV production, delegate logistics, transport fleets and side excursions — from board meetings to national summits." },
   { key: "teambuilding", icon: Dumbbell, name: "Team building & Incentive", blurb: "Signature team-building formats and reward trips your teams will remember — from Lac Rose to desert nights." },
-  { key: "weddings", icon: Gift, name: "Destination weddings", href: "/destination-weddings.html", blurb: "Beach, desert or delta — full planning and guest logistics for your celebration in Senegal." },
+  { key: "weddings", icon: Gift, name: "Destination weddings", href: "/destination-weddings", blurb: "Beach, desert or delta — full planning and guest logistics for your celebration in Senegal." },
 ];
 
 // The service lines — displayed as the "Services that set us apart" grid.
@@ -4715,7 +4715,7 @@ function MiceWorkPage({ go }) {
               </li>
             ))}
           </ul>
-          <a href="/destination-weddings.html" style={{ marginTop: 14, background: T.green, color: "#fff", border: `1.5px solid ${T.green}`, borderRadius: 999, padding: "10px 18px", fontWeight: 700, fontSize: 14, display: "inline-flex", alignItems: "center", gap: 8, alignSelf: "flex-start", textDecoration: "none" }}>Discover <ArrowRight size={16} /></a>
+          <a href="/destination-weddings" style={{ marginTop: 14, background: T.green, color: "#fff", border: `1.5px solid ${T.green}`, borderRadius: 999, padding: "10px 18px", fontWeight: 700, fontSize: 14, display: "inline-flex", alignItems: "center", gap: 8, alignSelf: "flex-start", textDecoration: "none" }}>Discover <ArrowRight size={16} /></a>
         </div>
         {MICE_REALISATIONS.map((r) => (
           <div key={r.title} className="card-hover" style={{ background: "#fff", border: `1px solid ${T.line}`, borderRadius: 16, padding: 18, display: "flex", flexDirection: "column" }}>
